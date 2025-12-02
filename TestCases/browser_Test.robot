@@ -1,8 +1,6 @@
 *** Settings ***
 Documentation    ทดสอบการล็อกอิน
-Library    SeleniumLibrary
-Resource    ../Keywords/login_keywords.resource
-Resource    ../Keywords/extra_keywords.resource
+Resource    ../Settings/KeySetting.robot
 
 *** Test Cases ***
 ล็อกอินสำเร็จด้วยข้อมูลถูกต้อง

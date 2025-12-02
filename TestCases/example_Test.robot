@@ -1,5 +1,5 @@
 *** Settings ***
-Library    SeleniumLibrary
+Resource    ../Settings/KeySetting.robot
 Resource    ../Variables/exampleVar.resource
 
 *** Variables ***

@@ -1,5 +1,5 @@
 *** Settings ***
-Library   SeleniumLibrary
+Resource    ../Settings/Library.robot
 
 *** Keywords ***
 การเลือก Element พื้นฐาน
