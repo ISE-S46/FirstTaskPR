@@ -1,4 +1,4 @@
-# Test Cases Based On Document (Robot + selenium)
+# Test Cases Based On Document (Robot + Selenium)
 
 ```
 📁 Root/
