@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <input id="username">test user</input>
+        <input id="password">test password</input>
+        <button id="login-button">login</button>
+    </div>
+
+    <div class="error-message" style="display: none;">
+        login error Invalid password
+    </div>
+
+    <div class="dashboard" style="display: none;">
+        <p>Welcome</p>
+        <p>Dashboard</p>
+    </div>
+    
+</body>
+<script>
+    const loginBtn = document.getElementById("login-button");
+
+    loginBtn.addEventListener("click", (e) => {
+
+        e.preventDefault();
+
+        const validPass = document.getElementById("password").value;
+
+        if (validPass === "P@ssw0rd") {
+            const successDiv = document.querySelector(".dashboard");
+            successDiv.style.display = "block";
+
+            const errorDiv = document.querySelector(".error-message");
+            errorDiv.style.display = "none";
+
+        } else {
+            const errorDiv = document.querySelector(".error-message");
+            errorDiv.style.display = "block";
+
+            const successDiv = document.querySelector(".dashboard");
+            successDiv.style.display = "none";
+        }
+
+    });
+</script>
+
+</html>
