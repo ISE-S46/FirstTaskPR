@@ -1,9 +1,5 @@
 *** Settings ***
-Resource    ../Settings/KeySetting.robot
-Resource    ../Variables/exampleVar.resource
-
-*** Variables ***
-@{FRUITS}    Apple    Orange    Banana    # declare list variable(array) in test
+Resource    ../keywords/common/common.resource
 
 # need to be declared with *** Test Cases *** to function
 *** Test Cases ***
@@ -38,26 +34,6 @@ Use For with range number
     FOR    ${i}    IN RANGE    1    6
         Log    Round ${i}
     END
-
-TestIF
-    Open Browser    https://example.com    chrome
-
-    ${status}    Run Keyword And Return Status    Page Should Contain    Error
-    # Run Keyword And Return Status executes the specified keyword and returns its execution status 
-    # as a boolean without failing the test case, even if the keyword itself fails.
-
-    # ${status} contains a boolean value: True if page contains the error text, False if page does not contain the error text
-
-    # ${Status} return false which result in screenshot but "Run Keyword And Return Status" make test case not fail
-    IF    ${status}
-        Log    พบข้อผิดพลาด
-    ELSE
-        Log    การทำงานสำเร็จ
-    END
-
-    Should Be Equal    ${status}    ${False}
-
-    Close Browser
 
 RunKeywordIf
     ${status}    Set variable    PASS
