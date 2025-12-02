@@ -1,110 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.3.2 (Python 3.12.5 on win32)" generated="2025-12-02T13:52:14.565320" rpa="false" schemaversion="5">
+<robot generator="Robot 7.3.2 (Python 3.12.5 on win32)" generated="2025-12-02T14:34:34.338572" rpa="false" schemaversion="5">
 <suite id="s1" name="DocRobotSelinium" source="D:\Gosoft\DocRobotSelinium">
 <suite id="s1-s1" name="TestCases" source="D:\Gosoft\DocRobotSelinium\TestCases">
 <suite id="s1-s1-s1" name="Login Tests" source="D:\Gosoft\DocRobotSelinium\TestCases\login_tests.robot">
-<test id="s1-s1-s1-t1" name="ล็อกอินสำเร็จด้วยข้อมูลถูกต้อง" line="7">
+<test id="s1-s1-s1-t1" name="Test Missing Element" line="36">
 <kw name="เปิดหน้าล็อกอิน" owner="login_keywords">
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2025-12-02T13:52:15.007321" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5500/index1.html'.</msg>
+<msg time="2025-12-02T14:34:34.917275" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5500/index1.html'.</msg>
 <arg>${URL}</arg>
 <arg>${BROWSER}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2025-12-02T13:52:15.007321" elapsed="1.682158"/>
+<status status="PASS" start="2025-12-02T14:34:34.917275" elapsed="1.726138"/>
 </kw>
 <kw name="Maximize Browser Window" owner="SeleniumLibrary">
 <doc>Maximizes current browser window.</doc>
-<status status="PASS" start="2025-12-02T13:52:16.690714" elapsed="0.063766"/>
+<status status="PASS" start="2025-12-02T14:34:36.643413" elapsed="0.058205"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>id=username</arg>
 <arg>${TIMEOUT}</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-12-02T13:52:16.754480" elapsed="0.086097"/>
+<status status="PASS" start="2025-12-02T14:34:36.703637" elapsed="0.062321"/>
 </kw>
-<status status="PASS" start="2025-12-02T13:52:15.007321" elapsed="1.833256"/>
+<status status="PASS" start="2025-12-02T14:34:34.917275" elapsed="1.848683"/>
 </kw>
-<kw name="กรอกข้อมูลล็อกอิน" owner="login_keywords">
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-12-02T13:52:16.840577" level="INFO">Typing text 'test_user' into text field 'id=username'.</msg>
-<arg>id=username</arg>
-<arg>${username}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-12-02T13:52:16.840577" elapsed="0.288724"/>
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-02T14:34:36.776491" level="INFO">Clicking element 'id=nonexistent-element'.</msg>
+<msg time="2025-12-02T14:34:37.097884" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-8.png"&gt;&lt;img src="selenium-screenshot-8.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-12-02T14:34:37.100517" level="FAIL">Element with locator 'id=nonexistent-element' not found.</msg>
+<arg>id=nonexistent-element</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="FAIL" start="2025-12-02T14:34:36.774462" elapsed="0.352605">Element with locator 'id=nonexistent-element' not found.</status>
 </kw>
-<kw name="Input Password" owner="SeleniumLibrary">
-<msg time="2025-12-02T13:52:17.129301" level="INFO">Typing password into text field 'id=password'.</msg>
-<msg time="2025-12-02T13:52:17.203829" level="INFO">Temporally setting log level to: NONE</msg>
-<arg>id=password</arg>
-<arg>${password}</arg>
-<doc>Types the given password into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-12-02T13:52:17.129301" elapsed="0.201596"/>
-</kw>
-<arg>${VALID_USER}</arg>
-<arg>${VALID_PASSWORD}</arg>
-<status status="PASS" start="2025-12-02T13:52:16.840577" elapsed="0.490320"/>
-</kw>
-<kw name="กดปุ่มล็อกอิน" owner="login_keywords">
-<kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2025-12-02T13:52:17.330897" level="INFO">Clicking button 'id=login-button'.</msg>
-<arg>id=login-button</arg>
-<doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2025-12-02T13:52:17.330897" elapsed="0.215775"/>
-</kw>
-<kw name="Sleep" owner="BuiltIn">
-<msg time="2025-12-02T13:52:18.549171" level="INFO">Slept 1 second.</msg>
-<arg>1s</arg>
-<doc>Pauses the test executed for the given time.</doc>
-<status status="PASS" start="2025-12-02T13:52:17.546672" elapsed="1.002499"/>
-</kw>
-<status status="PASS" start="2025-12-02T13:52:17.330897" elapsed="1.218274"/>
-</kw>
-<kw name="ตรวจสอบการล็อกอินสำเร็จ" owner="login_keywords">
-<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
-<arg>Welcome</arg>
-<arg>${TIMEOUT}</arg>
-<doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2025-12-02T13:52:18.552347" elapsed="0.025368"/>
-</kw>
-<kw name="Page Should Contain" owner="SeleniumLibrary">
-<msg time="2025-12-02T13:52:18.612372" level="INFO">Current page contains text 'Dashboard'.</msg>
-<arg>Dashboard</arg>
-<doc>Verifies that current page contains ``text``.</doc>
-<status status="PASS" start="2025-12-02T13:52:18.577715" elapsed="0.034657"/>
-</kw>
-<status status="PASS" start="2025-12-02T13:52:18.549171" elapsed="0.063201"/>
+<arg>*nonexistent-element*</arg>
+<arg>Click Element</arg>
+<arg>id=nonexistent-element</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2025-12-02T14:34:36.765958" elapsed="0.361109"/>
 </kw>
 <kw name="ปิดเบราว์เซอร์" owner="login_keywords" type="TEARDOWN">
-<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
-<msg time="2025-12-02T13:52:18.741369" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-11.png"&gt;&lt;img src="selenium-screenshot-11.png" width="800px"&gt;&lt;/a&gt;</msg>
-<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
-<status status="PASS" start="2025-12-02T13:52:18.612372" elapsed="0.128997"/>
-</kw>
 <kw name="Close Browser" owner="SeleniumLibrary">
 <doc>Closes the current browser.</doc>
-<status status="PASS" start="2025-12-02T13:52:18.741369" elapsed="2.306961"/>
+<status status="PASS" start="2025-12-02T14:34:37.127067" elapsed="2.349167"/>
 </kw>
-<status status="PASS" start="2025-12-02T13:52:18.612372" elapsed="2.435958"/>
+<status status="PASS" start="2025-12-02T14:34:37.127067" elapsed="2.349167"/>
 </kw>
-<doc>ทดสอบล็อกอินสำเร็จเมื่อกรอกข้อมูลถูกต้อง</doc>
-<tag>login</tag>
-<tag>positive</tag>
-<status status="PASS" start="2025-12-02T13:52:14.999096" elapsed="6.049234"/>
+<tag>err</tag>
+<status status="PASS" start="2025-12-02T14:34:34.905493" elapsed="4.570741"/>
 </test>
 <doc>ทดสอบการล็อกอิน</doc>
-<status status="PASS" start="2025-12-02T13:52:14.606740" elapsed="6.444935"/>
+<status status="PASS" start="2025-12-02T14:34:34.444360" elapsed="5.047605"/>
 </suite>
-<status status="PASS" start="2025-12-02T13:52:14.606740" elapsed="6.444935"/>
+<status status="PASS" start="2025-12-02T14:34:34.431065" elapsed="5.083475"/>
 </suite>
-<status status="PASS" start="2025-12-02T13:52:14.571130" elapsed="6.480545"/>
+<status status="PASS" start="2025-12-02T14:34:34.364027" elapsed="5.167792"/>
 </suite>
 <statistics>
 <total>
 <stat pass="1" fail="0" skip="0">All Tests</stat>
 </total>
 <tag>
-<stat pass="1" fail="0" skip="0">login</stat>
-<stat pass="1" fail="0" skip="0">positive</stat>
+<stat pass="1" fail="0" skip="0">err</stat>
 </tag>
 <suite>
 <stat name="DocRobotSelinium" id="s1" pass="1" fail="0" skip="0">DocRobotSelinium</stat>

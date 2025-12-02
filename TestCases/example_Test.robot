@@ -48,6 +48,7 @@ TestIF
 
     # ${status} contains a boolean value: True if page contains the error text, False if page does not contain the error text
 
+    # ${Status} return false which result in screenshot but "Run Keyword And Return Status" make test case not fail
     IF    ${status}
         Log    พบข้อผิดพลาด
     ELSE
@@ -57,3 +58,9 @@ TestIF
     Should Be Equal    ${status}    ${False}
 
     Close Browser
+
+RunKeywordIf
+    ${status}    Set variable    PASS
+
+    Run Keyword If    '${status}' == 'PASS'    Log    ผ่านการทดสอบ    # same as if else
+    ...    ELSE    Log    ไม่ผ่านการทดสอบ

@@ -26,5 +26,5 @@ Resource    ../Variables/global_variables.resource    # import variable names
     Page Should Contain Element    //div[contains(@class, 'error-message')]
 
 ปิดเบราว์เซอร์
-    Capture Page Screenshot
+    # Capture Page Screenshot
     Close Browser
