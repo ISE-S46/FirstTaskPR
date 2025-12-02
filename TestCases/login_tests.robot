@@ -1,11 +1,11 @@
 *** Settings ***
-Documentation     ทดสอบการล็อกอิน
-Library           SeleniumLibrary  #Import library
-Resource          ../Keywords/login_keywords.resource  # Import Keywords
+Documentation    ทดสอบการล็อกอิน
+Library    SeleniumLibrary
+Resource    ../Keywords/login_keywords.resource
 
 *** Test Cases ***
 ล็อกอินสำเร็จด้วยข้อมูลถูกต้อง
-    [Documentation]    ทดสอบล็อกอินสำเร็จเมื่อกรอกข้อมูลถูกต้อง   # provide descriptive text
+    [Documentation]    ทดสอบล็อกอินสำเร็จเมื่อกรอกข้อมูลถูกต้อง
     [Tags]    login    positive
     เปิดหน้าล็อกอิน
     กรอกข้อมูลล็อกอิน    ${VALID_USER}    ${VALID_PASSWORD}
