@@ -1,5 +1,5 @@
 # Robot framework + Selenium Tests
-- Test cases based on document and test cases that adapted for personal project
+- Test cases based on document and test cases that adapted for [personal project]("https://github.com/ISE-S46/CSV-lens")
 
 ## Project Structure
 ```
