@@ -1,6 +1,5 @@
 *** Settings ***
-Resource    ${CURDIR}/../../common/common.resource
-Resource    ${CURDIR}/../../common/common_personalProject.resource
+Resource    ${CURDIR}/../../../resources/import.resource
 
 *** Keywords ***
 Login Success

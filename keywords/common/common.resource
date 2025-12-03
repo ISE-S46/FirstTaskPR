@@ -1,21 +1,20 @@
 *** Settings ***
-Resource    ../../resources/library/library.resource
-Variables    ../../resources/setting/setting.yaml
+Resource    ${CURDIR}/../../resources/import.resource
 
 *** Keywords ***
 เปิดหน้าล็อกอิน
     [Arguments]    ${url}
     SeleniumLibrary.Open Browser    ${url}    ${browser}
     SeleniumLibrary.Maximize Browser Window
-    SeleniumLibrary.Wait Until Element Is Visible    id=username    ${timeout}
+    SeleniumLibrary.Wait Until Element Is Visible    ${user input dom}    ${timeout}
 
 กรอกข้อมูลล็อกอิน
     [Arguments]    ${username}    ${password}     # For taking arguments when calling this keyword
-    SeleniumLibrary.Input Text    id=username    ${username}
-    SeleniumLibrary.Input Password    id=password    ${password}
+    SeleniumLibrary.Input Text    ${user input dom}    ${username}
+    SeleniumLibrary.Input Password    ${password input dom}    ${password}
 
 กดปุ่มล็อกอิน
-    SeleniumLibrary.Click Button    id=login-button
+    SeleniumLibrary.Click Button    ${login btn}
     BuiltIn.Sleep    ${sleep}
 
 ตรวจสอบการล็อกอินสำเร็จ
@@ -24,7 +23,7 @@ Variables    ../../resources/setting/setting.yaml
 
 ตรวจสอบข้อความแจ้งเตือนรหัสผ่านไม่ถูกต้อง
     SeleniumLibrary.Wait Until Page Contains    Invalid password    ${timeout}
-    SeleniumLibrary.Page Should Contain Element    //div[contains(@class, 'error-message')]
+    SeleniumLibrary.Page Should Contain Element    ${fail text div}
 
 ปิดเบราว์เซอร์
     SeleniumLibrary.Capture Page Screenshot
@@ -32,42 +31,42 @@ Variables    ../../resources/setting/setting.yaml
 
 การเลือก Element พื้นฐาน
     # เลือกด้วย ID
-    SeleniumLibrary.Click Element    id=login-button
+    SeleniumLibrary.Click Element    ${login btn}
     # เลือกด้วย XPath
-    SeleniumLibrary.Click Element    xpath=//button[@id='login-button']
+    SeleniumLibrary.Click Element    ${x path login btn}
     # เลือกด้วย CSS Selector
-    SeleniumLibrary.Click Element    css=#login-button
+    SeleniumLibrary.Click Element    ${css login btn}
 
 XPath ที่ซับซ้อนขึ้น
     # เลือกด้วยข้อความภายใน
-    SeleniumLibrary.Click Element    xpath=//button[text()='Log In']
+    SeleniumLibrary.Click Element    ${btn text}
     # เลือกด้วย contains
-    SeleniumLibrary.Click Element    xpath=//button[contains(@class, 'btn-primary')]
+    SeleniumLibrary.Click Element    ${btn primary path}
     # เลือกด้วยความสัมพันธ์กับ Element อื่น
-    SeleniumLibrary.Click Element    xpath=//label[text()='Password']/following-sibling::input 
+    SeleniumLibrary.Click Element    ${label follow by input} 
     # Select html label element that have test "Password" that must also have input element right after
     # <label>Password</label> #this element
     # <input>Enter</input>
 
 การใช้คำสั่งรอ (Wait Commands)
     # รอจนกว่า Element จะปรากฏ
-    SeleniumLibrary.Wait Until Element Is Visible    id=dashboard    ${timeout}
+    SeleniumLibrary.Wait Until Element Is Visible    ${dashboard id}    ${timeout}
 
     # รอจนกว่า Element จะหายไป
-    SeleniumLibrary.Wait Until Element Is Not Visible    id=loading-spinner    ${timeout}
+    SeleniumLibrary.Wait Until Element Is Not Visible    ${spinner id}    ${timeout}
 
     # รอจนกว่าหน้าเว็บจะมีข้อความ
     SeleniumLibrary.Wait Until Page Contains    Welcome to Dashboard    ${timeout}
 
     # รอจนกว่า Element จะสามารถคลิกได้
-    SeleniumLibrary.Wait Until Element Is Enabled    id=submit-button    ${timeout}
+    SeleniumLibrary.Wait Until Element Is Enabled    ${submit btn id}    ${timeout}
 
 การจับภาพหน้าจอ
     SeleniumLibrary.Capture Page Screenshot    filename=${img name}
 
 การจัดการหลายแท็บ
     # เปิดลิงก์ในแท็บใหม่
-    SeleniumLibrary.Click Element    xpath=//a[@target='_blank']    # example: <a href="" target='_blank'></a>
+    SeleniumLibrary.Click Element    ${link new page}    # example: <a href="" target='_blank'></a>
     # ทำงานในแท็บใหม่...
     SeleniumLibrary.Switch Window    NEW
     # กลับไปทำงานในแท็บหลัก...
@@ -91,10 +90,10 @@ ifElsePageShouldContain
     END
 
 InputFilesIntoUploadForms
-    SeleniumLibrary.Choose File    id=fileInput    ${EXECDIR}${testfile}    # Execdir = root dir
+    SeleniumLibrary.Choose File    ${file input id}    ${EXECDIR}${testfile}    # Execdir = root dir
 
 ClickUndefinedDom
-    BuiltIn.Run Keyword And Expect Error    *nonexistent-element*    SeleniumLibrary.Click Element    id=nonexistent-element
+    BuiltIn.Run Keyword And Expect Error    *nonexistent-element*    SeleniumLibrary.Click Element    ${undefine id}
 
 OpenExampleDomain
     SeleniumLibrary.Open Browser    ${exampleDomain}    ${browser}
