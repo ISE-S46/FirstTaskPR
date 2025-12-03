@@ -1,0 +1,30 @@
+testfile: /requirements.txt
+example domain: https://example.com
+browser : chrome
+fruits:    
+  - Apple    
+  - Orange   
+  - Banana    # declare list variable(array) in test
+fruits2:    
+  - Grape    
+  - Watermelon    
+  - melon
+user:
+  name: John    
+  age: 30    
+  email: john@example.com     # Dictionary variables
+img name: screenshot.png
+timeout: 10s
+sleep: 1s
+
+# document simple web credentials
+url: http://127.0.0.1:5500/index1.html
+valid user: test_user
+valid password: P@ssw0rd
+invalid password: araidee
+
+# personal project credentials
+personal project url: http://127.0.0.1:80
+personal project valid user: demo@demo.com
+personal project valid password: 12345
+personal project invalid password: 54321
