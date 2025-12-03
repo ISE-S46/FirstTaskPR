@@ -7,13 +7,13 @@ Test Teardown    common_personalProject.ปิดเบราว์เซอร�
 Access From UI
     [Documentation]    Access dataset page from clicking link in page
     [Tags]    login    positive    personal    dataset
-    login.Login Success    'personal'
+    login.Login Success    web='personal'
     common_personalProject.AccessByClick
     common_personalProject.DataloadedCorrect
 
 Access From URL
     [Documentation]    Access dataset page from open new window with URL
     [Tags]    login    positive    personal    dataset
-    login.Login Success    'personal'
+    login.Login Success    web='personal'
     common_personalProject.AccessByDataPageNewWindow
     common_personalProject.DataloadedCorrect

@@ -7,12 +7,12 @@ Test Teardown    common.ปิดเบราว์เซอร์
 ล็อกอินสำเร็จด้วยข้อมูลถูกต้อง
     [Documentation]    ทดสอบล็อกอินสำเร็จเมื่อกรอกข้อมูลถูกต้อง
     [Tags]    login    positive
-    login.Login Success    'doc'
+    login.Login Success    web='doc'
 
 ล็อกอินล้มเหลวเมื่อรหัสผ่านไม่ถูกต้อง
     [Documentation]    ทดสอบล็อกอินล้มเหลวเมื่อรหัสผ่านไม่ถูกต้อง
     [Tags]    login    negative
-    login.Login Fail   'doc'
+    login.Login Fail    web='doc'
 
 Test Link
     [Documentation]    clicking the link should open new tab
