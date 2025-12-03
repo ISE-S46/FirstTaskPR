@@ -1,2 +1,2 @@
 *** Settings ***
-Library    SeleniumLibrary
+Resource    ${CURDIR}/../keywords/ui/features/login.resource

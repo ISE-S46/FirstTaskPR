@@ -1,16 +1,15 @@
 *** Settings ***
 Documentation    ทดสอบการล็อกอิน
-Resource    ../../keywords/ui/features/loginPersonalProject.resource
+Resource    ${CURDIR}/../../resources/import.resource
+Test Teardown    common_personalProject.ปิดเบราว์เซอร์ 
 
 *** Test Cases ***
-ล็อกอินสำเร็จด้วยข้อมูลถูกต้อง
-    [Documentation]    ทดสอบล็อกอินสำเร็จเมื่อกรอกข้อมูลถูกต้อง
+login Correct Password
+    [Documentation]    Test login success with correct password
     [Tags]    login    positive    personal
-    LoginSuccess
-    [Teardown]    ปิดเบราว์เซอร์
+    login.Login Success    'personal'
 
-ล็อกอินล้มเหลวเมื่อรหัสผ่านไม่ถูกต้อง
-    [Documentation]    ทดสอบล็อกอินล้มเหลวเมื่อรหัสผ่านไม่ถูกต้อง
+Login Wrong Password
+    [Documentation]    Test login failed with wrong password
     [Tags]    login    negative    personal
-    LoginFailed
-    [Teardown]    ปิดเบราว์เซอร์
+    login.Login Fail    'personal'
